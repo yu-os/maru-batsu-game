@@ -1,0 +1,458 @@
+:root {
+  --paper-bg: #faf5e8;
+  --paper-edge: #efe6cf;
+  --grid-minor: rgba(94, 134, 158, 0.16);
+  --grid-major: rgba(94, 134, 158, 0.28);
+  --margin-red: rgba(212, 92, 92, 0.26);
+  --ink-dark: #2f3542;
+  --ink-muted: #5c6370;
+  --ink-blue: #1d5ca8;
+  --ink-blue-soft: rgba(29, 92, 168, 0.11);
+  --ink-red: #c93b3b;
+  --ink-red-soft: rgba(201, 59, 59, 0.11);
+  --grid-ink: #3c4554;
+  --win-red: #d63031;
+  --highlighter: rgba(255, 224, 102, 0.55);
+  --shadow-color: rgba(74, 58, 34, 0.16);
+  --font-hand: "Yomogi", "Zen Kurenaido", "Klee One", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-hand);
+  color: var(--ink-dark);
+  background-color: #e6dec8;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.35), transparent 50%),
+    radial-gradient(circle at 80% 85%, rgba(168, 148, 110, 0.18), transparent 55%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 方眼紙ノート本体 */
+.notebook-page {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  padding: 36px 26px 32px 34px;
+  background-color: var(--paper-bg);
+  background-image:
+    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+  background-position: -1px -1px;
+  border-radius: 4px 12px 10px 4px;
+  box-shadow:
+    0 14px 30px var(--shadow-color),
+    0 2px 6px rgba(74, 58, 34, 0.1),
+    inset 0 0 0 1px rgba(130, 112, 82, 0.18),
+    inset 12px 0 24px -18px rgba(110, 92, 64, 0.35);
+  overflow: hidden;
+}
+
+/* ノートの赤い縦線（マージン線） */
+.margin-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 22px;
+  width: 1.5px;
+  background: var(--margin-red);
+  pointer-events: none;
+}
+
+/* 上部のマスキングテープ風飾り */
+.tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 112px;
+  height: 26px;
+  transform: translateX(-50%) rotate(-1.6deg);
+  background: rgba(242, 214, 140, 0.62);
+  border-left: 2px dashed rgba(210, 180, 110, 0.55);
+  border-right: 2px dashed rgba(210, 180, 110, 0.55);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  display: inline-block;
+  padding: 0 10px;
+  background: linear-gradient(transparent 62%, var(--highlighter) 62%, var(--highlighter) 94%, transparent 94%);
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+}
+
+/* 盤面サイズ選択 */
+.controls {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.size-selector {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
+  max-width: 390px;
+}
+
+.size-btn {
+  font-family: var(--font-hand);
+  color: var(--ink-dark);
+  background: rgba(255, 255, 255, 0.68);
+  border: 2px solid rgba(60, 69, 84, 0.35);
+  border-radius: 10px 14px 11px 13px / 12px 10px 13px 11px;
+  padding: 8px 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.size-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--ink-dark);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.size-btn:focus-visible {
+  outline: 2px dashed var(--ink-blue);
+  outline-offset: 2px;
+}
+
+.size-btn.is-active {
+  background: #fffdf6;
+  border-color: var(--ink-blue);
+  color: var(--ink-blue);
+  box-shadow: 2px 3px 0 rgba(29, 92, 168, 0.22);
+  transform: translateY(-1px);
+}
+
+.size-main {
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.size-sub {
+  font-size: 0.76rem;
+  opacity: 0.82;
+}
+
+/* ステータス表示 */
+.status-area {
+  text-align: center;
+  margin-bottom: 14px;
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-text {
+  margin: 0;
+  font-size: clamp(1.2rem, 4vw, 1.45rem);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 1.8em;
+}
+
+.status-text.is-win {
+  padding: 2px 12px;
+  background: linear-gradient(transparent 60%, rgba(255, 224, 102, 0.68) 60%, rgba(255, 224, 102, 0.68) 95%, transparent 95%);
+  animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.status-text.is-draw {
+  color: var(--ink-muted);
+  animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mark-badge {
+  display: inline-block;
+  font-size: 1.15em;
+  line-height: 1;
+}
+
+.mark-o {
+  color: var(--ink-blue);
+}
+
+.mark-x {
+  color: var(--ink-red);
+}
+
+.rule-hint {
+  margin: 2px 0 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+/* 盤面エリア */
+.board-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 6px 0 22px;
+}
+
+.board-stage {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 1 / 1;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.grid-lines,
+.win-line-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.grid-lines {
+  z-index: 1;
+}
+
+.grid-line-path {
+  fill: none;
+  stroke: var(--grid-ink);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.88;
+}
+
+.board {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: grid;
+}
+
+.cell {
+  position: relative;
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: background-color 0.14s ease;
+}
+
+.cell:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.cell:not(:disabled):active {
+  background: rgba(29, 92, 168, 0.08);
+}
+
+.board[data-turn="X"] .cell:not(:disabled):active {
+  background: rgba(201, 59, 59, 0.08);
+}
+
+.cell:focus-visible {
+  outline: 2px dashed var(--ink-blue);
+  outline-offset: -4px;
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.cell.is-winning-cell {
+  background: rgba(255, 224, 102, 0.24);
+}
+
+/* 手書き風の〇・× SVG */
+.mark-svg {
+  width: 72%;
+  height: 72%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.mark-o-path {
+  fill: none;
+  stroke: var(--ink-blue);
+  stroke-width: 7.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: drawStroke 0.32s cubic-bezier(0.32, 0.04, 0.22, 1) forwards;
+}
+
+.mark-x-path {
+  fill: none;
+  stroke: var(--ink-red);
+  stroke-width: 7.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mark-x-path-1 {
+  animation: drawStroke 0.18s cubic-bezier(0.32, 0.04, 0.22, 1) forwards;
+}
+
+.mark-x-path-2 {
+  animation: drawStroke 0.18s cubic-bezier(0.32, 0.04, 0.22, 1) 0.14s forwards;
+}
+
+/* 勝利ライン（手書き風の赤線） */
+.win-line-svg {
+  z-index: 3;
+  overflow: visible;
+}
+
+.win-line-path {
+  fill: none;
+  stroke: var(--win-red);
+  stroke-width: 8.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.92;
+  filter: drop-shadow(0 1px 1px rgba(140, 20, 20, 0.2));
+  animation: drawStroke 0.45s cubic-bezier(0.25, 0.1, 0.25, 1) 0.18s forwards;
+}
+
+/* リセットボタン */
+.actions {
+  display: flex;
+  justify-content: center;
+}
+
+.reset-btn {
+  font-family: var(--font-hand);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+  background: #fffdf6;
+  border: 2.2px solid var(--ink-dark);
+  border-radius: 12px 16px 14px 10px / 14px 10px 15px 12px;
+  padding: 10px 28px;
+  cursor: pointer;
+  box-shadow: 3px 4px 0 rgba(47, 53, 66, 0.85);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.reset-btn:hover {
+  background: #fff9e6;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 5px 0 rgba(47, 53, 66, 0.9);
+}
+
+.reset-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 2px 0 rgba(47, 53, 66, 0.9);
+}
+
+.reset-btn:focus-visible {
+  outline: 2px dashed var(--ink-blue);
+  outline-offset: 3px;
+}
+
+@keyframes drawStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 440px) {
+  body {
+    padding: 12px 8px;
+  }
+
+  .notebook-page {
+    padding: 30px 18px 26px 26px;
+  }
+
+  .margin-line {
+    left: 16px;
+  }
+
+  .size-selector {
+    gap: 6px;
+  }
+
+  .size-btn {
+    padding: 7px 4px;
+  }
+
+  .reset-btn {
+    width: 100%;
+    max-width: 240px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark-o-path,
+  .mark-x-path-1,
+  .mark-x-path-2,
+  .win-line-path,
+  .status-text.is-win,
+  .status-text.is-draw {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+  }
+}

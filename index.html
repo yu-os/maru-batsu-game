@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>〇×ゲーム - ノート風</title>
+  <meta name="description" content="方眼紙ノート風デザインで遊べる2人対戦の〇×ゲーム。3×3・4×4・5×5の盤面に対応しています。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Yomogi&family=Zen+Kurenaido&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="notebook-page">
+    <div class="margin-line" aria-hidden="true"></div>
+    <div class="tape" aria-hidden="true"></div>
+
+    <header class="header">
+      <h1 class="title">〇×ゲーム</h1>
+      <p class="subtitle">ノートに書いたみたいな 2人対戦</p>
+    </header>
+
+    <section class="controls" aria-label="盤面サイズ選択">
+      <div class="size-selector" role="radiogroup" aria-label="盤面サイズ">
+        <button type="button" class="size-btn is-active" data-size="3" data-win="3" role="radio" aria-checked="true">
+          <span class="size-main">3×3</span>
+          <span class="size-sub">3つ揃え</span>
+        </button>
+        <button type="button" class="size-btn" data-size="4" data-win="4" role="radio" aria-checked="false">
+          <span class="size-main">4×4</span>
+          <span class="size-sub">4つ揃え</span>
+        </button>
+        <button type="button" class="size-btn" data-size="5" data-win="4" role="radio" aria-checked="false">
+          <span class="size-main">5×5</span>
+          <span class="size-sub">4つ揃え</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="status-area" aria-live="polite">
+      <p id="status-text" class="status-text">
+        <span class="mark-badge mark-o">〇</span> の番です
+      </p>
+      <p id="rule-hint" class="rule-hint">縦・横・斜めに 3つ 並べたら勝ち</p>
+    </section>
+
+    <section class="board-wrapper" aria-label="ゲーム盤面">
+      <div id="board-stage" class="board-stage">
+        <svg id="grid-lines" class="grid-lines" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div id="board" class="board" role="grid" aria-label="〇×ゲームの盤面"></div>
+        <svg id="win-line-svg" class="win-line-svg" viewBox="0 0 300 300" aria-hidden="true"></svg>
+      </div>
+    </section>
+
+    <footer class="actions">
+      <button type="button" id="reset-btn" class="reset-btn">
+        もう一度遊ぶ
+      </button>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
