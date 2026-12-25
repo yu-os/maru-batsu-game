@@ -3,6 +3,10 @@
 方眼紙ノートにペンで書いたような雰囲気で遊べる、2人対戦の〇×ゲームです。  
 ビルド不要の HTML / CSS / JavaScript だけで構成されているため、GitHub Pages にそのまま公開できます。
 
+## プレイ
+
+https://yu-os.github.io/maru-batsu-game/
+
 ## 特徴
 
 - **2人対戦**（同じ端末で交互に操作、毎回「〇」が先攻）
@@ -19,11 +23,3 @@
 - `index.html` — 画面構成
 - `style.css` — 方眼紙ノート風のスタイル・アニメーション
 - `script.js` — ゲームロジック・手書きSVG描画・勝利判定
-
-## GitHub Pages での公開手順
-
-1. このリポジトリを GitHub にプッシュします。
-2. GitHub リポジトリの **Settings** → **Pages** を開きます。
-3. **Build and deployment** の Source で **Deploy from a branch** を選択します。
-4. Branch で `main`、フォルダで `/ (root)` を選んで **Save** をクリックします。
-5. 数分待つと、表示された URL から〇×ゲームが公開されます。
